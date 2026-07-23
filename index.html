@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniConvert - Der universelle All-in-One Format Konverter</title>
+  <meta name="description" content="Kostenloser, lokaler & datenschutzfreundlicher All-in-One Konverter für PDF, Bilder, Dokumente, 3D, CAD, Video, Audio, Code und Einheiten.">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-group">
+        <div class="logo-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>OmniConvert</h1>
+          <span>Universeller Format-Konverter</span>
+        </div>
+      </div>
+
+      <div class="badge-privacy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        100% Lokal & Datenschutzfreundlich
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        PDF Studio
+      </button>
+      <button class="nav-tab" data-tab="images">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Bilder
+      </button>
+      <button class="nav-tab" data-tab="threed">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        3D & CAD
+      </button>
+      <button class="nav-tab" data-tab="video">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+        Video & Clips
+      </button>
+      <button class="nav-tab" data-tab="data">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Daten & Dokumente
+      </button>
+      <button class="nav-tab" data-tab="developer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        Entwickler & Code
+      </button>
+      <button class="nav-tab" data-tab="audio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        Audio & Medien
+      </button>
+      <button class="nav-tab" data-tab="units">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 12h20"/><path d="M20 12v8H4v-8"/><path d="M6 12V4h12v8"/></svg>
+        Einheiten & Maße
+      </button>
+      <button class="nav-tab" data-tab="batch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2H10a2 2 0 0 0-2 2v16"/></svg>
+        Batch Fast Zip
+      </button>
+    </nav>
+
+    <!-- Tab 0: PDF Studio -->
+    <section id="panel-pdf" class="tab-panel active">
+      <div class="grid-2">
+        <!-- PDF Tooling -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">PDF Konverter & Extraktor</h2>
+          </div>
+          <div id="pdf-dropzone" class="dropzone">
+            <div class="dropzone-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <h3>PDF Datei oder Bilder hierhin ziehen</h3>
+            <p>PDF zu Text / PNG / JPG ODER Bilder zu PDF zusammenfügen</p>
+            <input type="file" id="pdf-input-file" class="file-input" accept=".pdf,image/*" multiple>
+          </div>
+
+          <div style="margin-top: 1.5rem;">
+            <div class="form-group">
+              <label class="form-label" for="pdf-action-mode">Aktion / Zielformat</label>
+              <select id="pdf-action-mode" class="form-select">
+                <option value="pdf-to-txt">PDF zu Text extrahieren (.txt)</option>
+                <option value="pdf-to-png">PDF Seiten zu PNG Bildern rendern</option>
+                <option value="pdf-to-jpg">PDF Seiten zu JPG Bildern rendern</option>
+                <option value="images-to-pdf">Bilder in ein PDF zusammenfügen</option>
+              </select>
+            </div>
+            <button id="btn-run-pdf" class="btn btn-primary btn-full">PDF Aktion Ausführen</button>
+          </div>
+        </div>
+
+        <!-- PDF Output / Preview -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Ergebnis & Download</h2>
+            <a id="btn-download-pdf-res" class="btn btn-success btn-sm" style="display: none;">Herunterladen</a>
+          </div>
+          <div id="pdf-output-box" class="preview-box" style="min-height: 240px;">
+            <p style="color: var(--text-dim);">Ergebnis wird hier angezeigt...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 1: Image Converter -->
+    <section id="panel-images" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Bild hochladen & Optionen</h2>
+          </div>
+          <div id="img-dropzone" class="dropzone">
+            <div class="dropzone-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <h3>Bilddatei hierhin ziehen</h3>
+            <p>Unterstützt PNG, JPG, WEBP, BMP, SVG, ICO</p>
+            <input type="file" id="img-input-file" class="file-input" accept="image/*">
+          </div>
+          <div style="margin-top: 1.5rem;">
+            <div class="form-group">
+              <label class="form-label" for="img-target-format">Zielformat</label>
+              <select id="img-target-format" class="form-select">
+                <option value="png">PNG (Verlustfrei)</option>
+                <option value="webp" selected>WEBP (Hochkomprimiert & Modern)</option>
+                <option value="jpg">JPEG / JPG (Standard Foto)</option>
+                <option value="bmp">BMP (Bitmap)</option>
+                <option value="ico">ICO (Favicon 64x64)</option>
+                <option value="svg">SVG (Vektor Text)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Qualität (JPG & WEBP): <span id="img-quality-val" class="range-val">90%</span></label>
+              <div class="range-group">
+                <input type="range" id="img-quality" class="range-input" min="0.1" max="1.0" step="0.05" value="0.9">
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="img-width">Breite (px)</label>
+                <input type="number" id="img-width" class="form-control" placeholder="Original">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="img-height">Höhe (px)</label>
+                <input type="number" id="img-height" class="form-control" placeholder="Original">
+              </div>
+            </div>
+            <button id="btn-convert-img" class="btn btn-primary btn-full" style="margin-top: 0.5rem;">
+              Bild Jetzt Konvertieren
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Vorschau & Download</h2>
+            <a id="btn-download-img" class="btn btn-success btn-sm" style="display: none;" download="converted-image">
+              Herunterladen
+            </a>
+          </div>
+          <div id="img-preview-container" class="preview-box">
+            <p style="color: var(--text-dim);">Lade ein Bild hoch, um die Vorschau anzuzeigen</p>
+          </div>
+          <div id="img-meta-info" style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); display: none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: 3D & CAD Converter -->
+    <section id="panel-threed" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">3D Modell / CAD Datei hochladen</h2>
+          </div>
+          <div id="threed-dropzone" class="dropzone">
+            <div class="dropzone-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <h3>3D Modell oder CAD DXF hierhin ziehen</h3>
+            <p>Unterstützt STL, OBJ, PLY, DXF (CAD 2D/3D)</p>
+            <input type="file" id="threed-input-file" class="file-input" accept=".stl,.obj,.ply,.dxf">
+          </div>
+          <div style="margin-top: 1.5rem;">
+            <div class="form-group">
+              <label class="form-label" for="threed-target-format">Zielformat</label>
+              <select id="threed-target-format" class="form-select">
+                <option value="stl" selected>STL 3D Mesh (Binär)</option>
+                <option value="obj">OBJ Wavefront Mesh</option>
+                <option value="ply">PLY Polygon File</option>
+                <option value="svg">SVG (Für CAD DXF Zeichnungen)</option>
+                <option value="json">JSON 3D Scene / Structure</option>
+              </select>
+            </div>
+            <button id="btn-convert-threed" class="btn btn-primary btn-full">3D Modell Konvertieren</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">3D WebGL Live Ansicht</h2>
+            <a id="btn-download-threed" class="btn btn-success btn-sm" style="display: none;">Herunterladen</a>
+          </div>
+          <div id="threed-preview-container" class="preview-box" style="height: 320px;">
+            <p style="color: var(--text-dim);">Lade eine .STL, .OBJ oder .PLY Datei hoch für die interaktive 3D Ansicht</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Video & Clips -->
+    <section id="panel-video" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Videodatei hochladen</h2>
+          </div>
+          <div id="video-dropzone" class="dropzone">
+            <div class="dropzone-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+            </div>
+            <h3>Videodatei hierhin ziehen</h3>
+            <p>Unterstützt MP4, WebM, AVI, MOV</p>
+            <input type="file" id="video-input-file" class="file-input" accept="video/*">
+          </div>
+          <div style="margin-top: 1.5rem;">
+            <div class="form-group">
+              <label class="form-label" for="video-target-fmt">Ziel-Aktion / Format</label>
+              <select id="video-target-fmt" class="form-select">
+                <option value="webm">WebM Video (Re-encode)</option>
+                <option value="wav">Audio aus Video extrahieren (WAV Audio)</option>
+                <option value="png">Einzelbild Snapshot (PNG)</option>
+                <option value="jpg">Einzelbild Snapshot (JPG)</option>
+              </select>
+            </div>
+            <button id="btn-convert-video" class="btn btn-primary btn-full">Video Konvertieren</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Vorschau & Download</h2>
+            <a id="btn-download-video" class="btn btn-success btn-sm" style="display: none;">Herunterladen</a>
+          </div>
+          <div id="video-preview-box" class="preview-box">
+            <p style="color: var(--text-dim);">Videodatei hochladen für die Vorschau</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Data Converter -->
+    <section id="panel-data" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Daten & Dokumente Konverter</h2>
+          <div style="display: flex; gap: 0.5rem;">
+            <button id="btn-data-prettify" class="btn btn-secondary btn-sm">Prettify</button>
+            <button id="btn-export-pdf" class="btn btn-secondary btn-sm">Als PDF Exportieren</button>
+            <button id="btn-export-excel" class="btn btn-secondary btn-sm">Als Excel Exportieren</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="data-from-fmt">Quellformat</label>
+            <select id="data-from-fmt" class="form-select">
+              <option value="json">JSON</option>
+              <option value="csv">CSV</option>
+              <option value="xml">XML</option>
+              <option value="yaml">YAML</option>
+              <option value="txt">Text / HTML</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="data-to-fmt">Zielformat</label>
+            <select id="data-to-fmt" class="form-select">
+              <option value="csv">CSV (Tabelle)</option>
+              <option value="json">JSON</option>
+              <option value="yaml">YAML</option>
+              <option value="xml">XML</option>
+              <option value="markdown">Markdown Table</option>
+              <option value="html">HTML</option>
+              <option value="txt">TXT</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Eingabe Daten (Dateiload oder Einfügen)</label>
+            <textarea id="data-input-text" class="form-control" placeholder='[{"name":"Max", "alter":30, "stadt":"Berlin"}]'></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Konvertierte Ausgabe</label>
+            <textarea id="data-output-text" class="form-control" readonly placeholder="Ergebnis wird hier angezeigt..."></textarea>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+          <button id="btn-convert-data" class="btn btn-primary" style="flex: 1;">Daten Konvertieren</button>
+          <button id="btn-copy-data" class="btn btn-secondary">In Zwischenablage kopieren</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 5: Developer & Code -->
+    <section id="panel-developer" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Encodings & Hashes</h2>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="dev-mode">Aktion / Modus</label>
+            <select id="dev-mode" class="form-select">
+              <option value="base64-enc">Base64 Encode</option>
+              <option value="base64-dec">Base64 Decode</option>
+              <option value="hex-enc">Hex Encode</option>
+              <option value="hex-dec">Hex Decode</option>
+              <option value="bin-enc">Binary Encode</option>
+              <option value="bin-dec">Binary Decode</option>
+              <option value="url-enc">URL Encode</option>
+              <option value="url-dec">URL Decode</option>
+              <option value="hash-sha256">SHA-256 Hash</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Eingabetext</label>
+            <textarea id="dev-input" class="form-control" placeholder="Text eingeben..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ergebnis</label>
+            <textarea id="dev-output" class="form-control" readonly></textarea>
+          </div>
+          <button id="btn-run-dev" class="btn btn-primary btn-full">Ausführen</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Farben & JSON Minifier</h2>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Farb-Wähler & Konverter</label>
+            <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 0.75rem;">
+              <input type="color" id="color-picker" value="#6366f1" style="width: 50px; height: 42px; border: none; border-radius: 8px; cursor: pointer; background: transparent;">
+              <input type="text" id="color-hex-input" class="form-control" value="#6366f1" placeholder="#HEX">
+            </div>
+            <div class="color-preview-box" id="color-preview-swatch" style="background-color: #6366f1;"></div>
+            <div class="grid-2">
+              <div>
+                <label class="form-label">RGB Format</label>
+                <input type="text" id="color-rgb-out" class="form-control" readonly>
+              </div>
+              <div>
+                <label class="form-label">HSL Format</label>
+                <input type="text" id="color-hsl-out" class="form-control" readonly>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 6: Audio & Medien -->
+    <section id="panel-audio" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Audio Converter (WAV, OGG, WebM)</h2>
+        </div>
+
+        <div id="audio-dropzone" class="dropzone">
+          <div class="dropzone-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </div>
+          <h3>Audiodatei hierhin ziehen</h3>
+          <p>Unterstützt MP3, WAV, OGG, M4A, AAC, WebM</p>
+          <input type="file" id="audio-input-file" class="file-input" accept="audio/*">
+        </div>
+
+        <div style="margin-top: 1.5rem;" class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="audio-target-fmt">Zielformat</label>
+            <select id="audio-target-fmt" class="form-select">
+              <option value="wav">WAV (PCM Unkomprimiert)</option>
+              <option value="webm">WebM Audio</option>
+              <option value="ogg">OGG Audio</option>
+            </select>
+          </div>
+          <div style="display: flex; align-items: flex-end;">
+            <button id="btn-convert-audio" class="btn btn-primary btn-full">Audio Konvertieren</button>
+          </div>
+        </div>
+
+        <div id="audio-preview-box" class="preview-box" style="margin-top: 1.5rem; display: none;">
+          <audio id="audio-player" controls style="width: 100%;"></audio>
+        </div>
+
+        <div style="margin-top: 1rem; text-align: right;">
+          <a id="btn-download-audio" class="btn btn-success" style="display: none;" download="converted-audio.wav">
+            Audio Herunterladen
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 7: Unit Converter -->
+    <section id="panel-units" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Einheiten & Physikalische Größen</h2>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 1.5rem;">
+          <div class="form-group">
+            <label class="form-label" for="unit-category">Kategorie</label>
+            <select id="unit-category" class="form-select">
+              <option value="length">Länge (m, km, cm, mi, ft, in)</option>
+              <option value="mass">Masse / Gewicht (kg, g, t, lb, oz)</option>
+              <option value="temperature">Temperatur (°C, °F, Kelvin)</option>
+              <option value="storage">Datenmenge (Bytes, KB, MB, GB, TB)</option>
+              <option value="speed">Geschwindigkeit (km/h, m/s, mph, knots)</option>
+              <option value="time">Zeit (s, min, h, d, wk, yr)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="unit-from">Von Einheit</label>
+            <select id="unit-from" class="form-select"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="unit-to">Zu Einheit</label>
+            <select id="unit-to" class="form-select"></select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Eingabewert</label>
+            <input type="number" id="unit-input-val" class="form-control" value="100" placeholder="Zahl eingeben">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ergebnis</label>
+            <input type="text" id="unit-output-val" class="form-control" readonly style="font-weight: 700; color: var(--accent-secondary); font-size: 1.2rem;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 8: Batch Zip -->
+    <section id="panel-batch" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Mehrere Dateien gleichzeitig konvertieren (Batch)</h2>
+        </div>
+
+        <div id="batch-dropzone" class="dropzone">
+          <div class="dropzone-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Mehrere Dateien hierhin ziehen</h3>
+          <p>Bilder & Dokumente im Paket konvertieren</p>
+          <input type="file" id="batch-input-files" class="file-input" multiple>
+        </div>
+
+        <div style="margin-top: 1.5rem;" class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="batch-target-fmt">Ziel-Format für das Paket</label>
+            <select id="batch-target-fmt" class="form-select">
+              <option value="webp">WEBP (Bilder)</option>
+              <option value="png">PNG (Bilder)</option>
+              <option value="jpg">JPG (Bilder)</option>
+              <option value="json">JSON (Daten)</option>
+              <option value="csv">CSV (Daten)</option>
+            </select>
+          </div>
+          <div style="display: flex; align-items: flex-end;">
+            <button id="btn-run-batch" class="btn btn-primary btn-full">Batch Paket Konvertieren & Zippen</button>
+          </div>
+        </div>
+
+        <div id="batch-queue" style="margin-top: 1.5rem;"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
